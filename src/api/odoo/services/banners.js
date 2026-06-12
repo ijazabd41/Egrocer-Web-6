@@ -30,14 +30,6 @@ export async function getSlider(id) {
   }
 }
 
-export async function getAllSliders() {
-  try {
-    const payload = await odooGet("/api/bcd-deal-day-slider");
-    return ok(odooDataList(payload).map(mapSlider));
-  } catch (e) {
-    return fail(e?.message);
-  }
-}
 
 export async function getHomeBanners() {
   const [logo, exclusive, welcome] = await Promise.all([

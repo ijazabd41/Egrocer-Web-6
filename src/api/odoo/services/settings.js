@@ -4,7 +4,7 @@ import {
   mapPaymentProviders,
   mapProductTemplate,
 } from "../mappers";
-import { getAllSliders, getHomepageSections } from "./banners";
+import { getHomepageSections } from "./banners";
 import { getCategories } from "./products";
 import { fail, isOdooSuccess, odooDataList, ok, toBase64Json } from "../utils";
 import { imageUrl } from "../utils";
@@ -98,8 +98,7 @@ export async function getCity() {
 
 export async function getShop() {
   try {
-    const [slidersRes, categoriesRes, productsPayload, homepageSectionsRes] = await Promise.all([
-      getAllSliders(),
+    const [categoriesRes, productsPayload, homepageSectionsRes] = await Promise.all([
       getCategories({ limit: 20 }),
       odooGet("/api/bcp-product-template", { limit: 12, Offset: 0 }),
       getHomepageSections(),

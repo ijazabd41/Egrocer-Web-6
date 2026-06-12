@@ -88,7 +88,7 @@ export const getPaymentSetting = () => odooSettings.getPaymentSetting();
 export const getSystemLanguages = (p) => odooSettings.getSystemLanguages(p);
 export const updateFcmToken = async () => ok(null);
 export const getSlider = async () => odooBanners.getSlider(9);
-export const getOffer = async () => odooBanners.getAllSliders();
+export const getOffer = async () => ok([]);
 export const getSection = async () => odooBanners.getHomeBanners();
 
 // Cart

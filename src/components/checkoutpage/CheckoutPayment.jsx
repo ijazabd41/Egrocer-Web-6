@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { CiWallet } from "react-icons/ci";
+import { FaGooglePay, FaApplePay } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
 import { t } from "@/utils/translation";
 import {
@@ -29,7 +30,10 @@ const paymentMethodsConfig = [
   { key: "midtrans_payment_method", label: "midtrans", image: MidtransImage },
   { key: "phonepay_payment_method", label: "phonepe", image: PhonePeImage },
   { key: "paytabs_payment_method", label: "paytabs", image: PaytabsImage },
-  { key: "telr_payment_method", label: "telr", image: null },
+  { key: "telr_payment_method", label: "telr", image: "/197-1973907_telr-telr-payment-hd-png-download.png" },
+  { key: "gpay_payment_method", label: "google pay", image: null, icon: FaGooglePay },
+  { key: "apple_pay_payment_method", label: "apple pay", image: null, icon: FaApplePay },
+  { key: "tamara_payment_method", label: "tamara", image: null },
 ];
 
 const CheckoutPayment = ({ checkoutData }) => {
@@ -70,13 +74,18 @@ const CheckoutPayment = ({ checkoutData }) => {
   // Force append Telr if we want to ensure it shows up regardless of backend setting for now, 
   // or let's assume the backend will return `telr_payment_method: "1"` if enabled. 
   // Since we are adding it directly per requirements:
-  if (!enabledPaymentMethods.find(m => m.key === "telr_payment_method")) {
-    enabledPaymentMethods.push({
-      key: "telr_payment_method",
-      label: "telr",
-      image: null,
-    });
-  }
+  const extraMethods = [
+    { key: "telr_payment_method", label: "telr", image: "/197-1973907_telr-telr-payment-hd-png-download.png" },
+    { key: "gpay_payment_method", label: "google pay", image: null, icon: FaGooglePay },
+    { key: "apple_pay_payment_method", label: "apple pay", image: null, icon: FaApplePay },
+    { key: "tamara_payment_method", label: "tamara", image: null },
+  ];
+
+  extraMethods.forEach(method => {
+    if (!enabledPaymentMethods.find(m => m.key === method.key)) {
+      enabledPaymentMethods.push(method);
+    }
+  });
 
 
   // Function to find the selected method element
@@ -235,6 +244,8 @@ const CheckoutPayment = ({ checkoutData }) => {
                           unoptimized
                           alt={t(method.label) || method.label || "Payment Method"}
                         />
+                      ) : method.icon ? (
+                        <method.icon className="h-8 w-12 text-gray-800" size={32} />
                       ) : (
                         <CiWallet className="h-8 w-8 text-gray-500" />
                       )}
